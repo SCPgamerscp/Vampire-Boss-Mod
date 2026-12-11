@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vampireboss:item/blood_rose_brooch"
+  }
+}

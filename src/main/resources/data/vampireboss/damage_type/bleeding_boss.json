@@ -1,0 +1,5 @@
+{
+  "message_id": "vampireboss.bleeding_boss",
+  "exhaustion": 0.1,
+  "scaling": "when_caused_by_living_non_player"
+}

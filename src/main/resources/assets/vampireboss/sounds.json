@@ -1,0 +1,11 @@
+{
+  "music.rosetta_boss": {
+    "sounds": [
+      {
+        "name": "vampireboss:music/rosetta_boss_bgm",
+        "stream": true,
+        "volume": 0.9
+      }
+    ]
+  }
+}

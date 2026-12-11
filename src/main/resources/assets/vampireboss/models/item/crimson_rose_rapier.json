@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "vampireboss:item/crimson_rose_rapier"
+  }
+}

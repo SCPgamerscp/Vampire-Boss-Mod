@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "vampireboss:blood_cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 164202612,
+    "spacing": 32,
+    "separation": 12
+  }
+}
