@@ -1,8 +1,11 @@
 package com.vampireboss.event;
 
 import com.vampireboss.VampireBossMod;
+import com.vampireboss.effect.AntiHealBlessingEffect;
+import com.vampireboss.effect.AntiHealEffect;
 import com.vampireboss.item.BloodRoseBroochItem;
 import com.vampireboss.item.NightPrincessWingsItem;
+import com.vampireboss.registry.ModEffects;
 import com.vampireboss.registry.ModParticles;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -12,13 +15,17 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -32,6 +39,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class VampirePlayerEvents {
     private static final Map<UUID, Long> WING_COOLDOWNS = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> PENDING_GLIDE_TICKS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> ANTI_HEAL_FX_COOLDOWNS = new ConcurrentHashMap<>();
 
     public static void triggerWingFlap(ServerPlayer player) {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
@@ -109,8 +117,57 @@ public class VampirePlayerEvents {
         }
     }
 
+    @SubscribeEvent
+    public static void onLivingDamage(LivingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide() || event.getAmount() <= 0.0F) {
+            return;
+        }
+        Entity sourceEntity = event.getSource().getEntity();
+        if (sourceEntity == null) {
+            sourceEntity = event.getSource().getDirectEntity();
+        }
+        if (sourceEntity instanceof LivingEntity attacker && attacker != target) {
+            MobEffectInstance blessing = attacker.getEffect(ModEffects.ANTI_HEAL_BLESSING.get());
+            if (blessing != null) {
+                AntiHealEffect.applyOrRefresh(target, blessing.getAmplifier(), AntiHealBlessingEffect.DEBUFF_DURATION_TICKS);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHeal(LivingHealEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide() || event.getAmount() <= 0.0F) {
+            return;
+        }
+        MobEffectInstance antiHeal = entity.getEffect(ModEffects.ANTI_HEAL.get());
+        if (antiHeal == null) {
+            return;
+        }
+        float remainingMult = AntiHealBlessingEffect.getRemainingHealMultiplier(antiHeal.getAmplifier());
+        event.setAmount(event.getAmount() * remainingMult);
+
+        if (entity.level() instanceof ServerLevel sl) {
+            long now = sl.getGameTime();
+            UUID id = entity.getUUID();
+            long nextAllowed = ANTI_HEAL_FX_COOLDOWNS.getOrDefault(id, 0L);
+            if (now >= nextAllowed) {
+                if (ANTI_HEAL_FX_COOLDOWNS.size() > 512) {
+                    ANTI_HEAL_FX_COOLDOWNS.clear();
+                }
+                ANTI_HEAL_FX_COOLDOWNS.put(id, now + 10L);
+                double y = entity.getY() + entity.getBbHeight() * 0.55D;
+                double spread = Math.max(0.35D, entity.getBbWidth() * 0.45D);
+                sl.sendParticles(ParticleTypes.WITCH, entity.getX(), y, entity.getZ(), 5, spread, 0.35D, spread, 0.02D);
+                sl.sendParticles(ModParticles.CRIMSON_RUNE.get(), entity.getX(), y, entity.getZ(), 3, spread, 0.30D, spread, 0.01D);
+            }
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDeath(LivingDeathEvent event) {
+        ANTI_HEAL_FX_COOLDOWNS.remove(event.getEntity().getUUID());
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) {
             return;
         }

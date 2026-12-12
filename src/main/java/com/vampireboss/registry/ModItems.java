@@ -5,6 +5,7 @@ import com.vampireboss.item.BloodRoseBroochItem;
 import com.vampireboss.item.CrimsonChaliceItem;
 import com.vampireboss.item.CrimsonRoseRapierItem;
 import com.vampireboss.item.NightPrincessWingsItem;
+import com.vampireboss.item.WitheredBloodRoseItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -35,4 +36,8 @@ public class ModItems {
     public static final RegistryObject<Item> BLOOD_ROSE_BROOCH =
             ITEMS.register("blood_rose_brooch",
                     () -> new BloodRoseBroochItem(new Item.Properties().durability(10000).rarity(Rarity.EPIC).fireResistant()));
+
+    public static final RegistryObject<Item> WITHERED_BLOOD_ROSE =
+            ITEMS.register("withered_blood_rose",
+                    () -> new WitheredBloodRoseItem(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
 }

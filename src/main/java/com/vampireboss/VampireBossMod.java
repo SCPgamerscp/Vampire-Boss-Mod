@@ -8,6 +8,7 @@ import com.vampireboss.registry.ModEffects;
 import com.vampireboss.registry.ModEntities;
 import com.vampireboss.registry.ModItems;
 import com.vampireboss.registry.ModParticles;
+import com.vampireboss.registry.ModPotions;
 import com.vampireboss.registry.ModSounds;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -25,6 +26,7 @@ public class VampireBossMod {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModEffects.EFFECTS.register(modEventBus);
+        ModPotions.POTIONS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);
@@ -41,6 +43,9 @@ public class VampireBossMod {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(ModNetwork::register);
+        event.enqueueWork(() -> {
+            ModNetwork.register();
+            ModPotions.registerBrewingRecipes();
+        });
     }
 }

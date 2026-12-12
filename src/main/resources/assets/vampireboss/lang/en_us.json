@@ -33,5 +33,16 @@
   "death.attack.vampireboss.bleeding.player": "%1$s was drained of blood by %2$s",
   "death.attack.vampireboss.bleeding_boss": "%1$s was drained of blood by %2$s",
   "death.attack.vampireboss.bleeding_boss.player": "%1$s was drained of blood by %2$s",
-  "entity.vampireboss.crimson_bat": "Crimson Vampire Bat"
+  "entity.vampireboss.crimson_bat": "Crimson Vampire Bat",
+  "effect.vampireboss.anti_heal_blessing": "Anti-Heal Blessing",
+  "effect.vampireboss.anti_heal": "Anti-Heal",
+  "item.vampireboss.withered_blood_rose": "Withered Blood Rose",
+  "item.minecraft.potion.effect.anti_heal_blessing": "Potion of Anti-Heal Blessing",
+  "item.minecraft.splash_potion.effect.anti_heal_blessing": "Splash Potion of Anti-Heal Blessing",
+  "item.minecraft.lingering_potion.effect.anti_heal_blessing": "Lingering Potion of Anti-Heal Blessing",
+  "item.minecraft.tipped_arrow.effect.anti_heal_blessing": "Arrow of Anti-Heal Blessing",
+  "tooltip.vampireboss.withered_blood_rose.1": "§5Brewing Ingredient: Brew with Awkward Potion for Anti-Heal Blessing I",
+  "tooltip.vampireboss.withered_blood_rose.2": "§7Upgrades Anti-Heal Blessing II to Level III (95% reduction)",
+  "tooltip.vampireboss.anti_heal_blessing.1": "§5Reduces attacked enemies' healing by %s%% for %ss",
+  "tooltip.vampireboss.anti_heal_blessing.2": "§7Triggers on any damage you deal (melee, ranged, skills, bleeding)"
 }

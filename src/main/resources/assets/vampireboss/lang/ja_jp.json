@@ -33,5 +33,16 @@
   "death.attack.vampireboss.bleeding.player": "%1$sは%2$sの出血で血を吸い尽くされた",
   "death.attack.vampireboss.bleeding_boss": "%1$sは%2$sの出血で血を吸い尽くされた",
   "death.attack.vampireboss.bleeding_boss.player": "%1$sは%2$sの出血で血を吸い尽くされた",
-  "entity.vampireboss.crimson_bat": "紅月の眷属コウモリ"
+  "entity.vampireboss.crimson_bat": "紅月の眷属コウモリ",
+  "effect.vampireboss.anti_heal_blessing": "回復阻害の加護",
+  "effect.vampireboss.anti_heal": "回復阻害",
+  "item.vampireboss.withered_blood_rose": "枯血の薔薇",
+  "item.minecraft.potion.effect.anti_heal_blessing": "回復阻害の加護のポーション",
+  "item.minecraft.splash_potion.effect.anti_heal_blessing": "回復阻害の加護のスプラッシュポーション",
+  "item.minecraft.lingering_potion.effect.anti_heal_blessing": "回復阻害の加護の残留ポーション",
+  "item.minecraft.tipped_arrow.effect.anti_heal_blessing": "回復阻害の加護の矢",
+  "tooltip.vampireboss.withered_blood_rose.1": "§5醸造素材: 奇妙なポーションから「回復阻害の加護 Lv.1」を作成",
+  "tooltip.vampireboss.withered_blood_rose.2": "§7Lv.2のポーションに使うとLv.3（95%阻害）へ強化できる",
+  "tooltip.vampireboss.anti_heal_blessing.1": "§5攻撃した相手の回復を %s%% 阻害する（%s秒間）",
+  "tooltip.vampireboss.anti_heal_blessing.2": "§7直接・遠距離・スキル・出血など自分が攻撃元のダメージ全般で発動"
 }

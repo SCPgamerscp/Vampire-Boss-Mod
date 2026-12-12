@@ -1,6 +1,8 @@
 package com.vampireboss.registry;
 
 import com.vampireboss.VampireBossMod;
+import com.vampireboss.effect.AntiHealBlessingEffect;
+import com.vampireboss.effect.AntiHealEffect;
 import com.vampireboss.effect.BleedingEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.DeferredRegister;
@@ -13,4 +15,10 @@ public class ModEffects {
 
     public static final RegistryObject<MobEffect> BLEEDING =
             EFFECTS.register("bleeding", BleedingEffect::new);
+
+    public static final RegistryObject<MobEffect> ANTI_HEAL_BLESSING =
+            EFFECTS.register("anti_heal_blessing", AntiHealBlessingEffect::new);
+
+    public static final RegistryObject<MobEffect> ANTI_HEAL =
+            EFFECTS.register("anti_heal", AntiHealEffect::new);
 }

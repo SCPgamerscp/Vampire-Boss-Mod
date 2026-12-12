@@ -5,6 +5,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -22,6 +24,13 @@ public class ModCreativeTabs {
                         output.accept(ModItems.CRIMSON_ROSE_RAPIER.get());
                         output.accept(ModItems.NIGHT_PRINCESS_WINGS.get());
                         output.accept(ModItems.BLOOD_ROSE_BROOCH.get());
+                        output.accept(ModItems.WITHERED_BLOOD_ROSE.get());
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.STRONG_ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_STRONG_ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.ULTIMATE_ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_ULTIMATE_ANTI_HEAL_BLESSING.get()));
                     })
                     .build());
 }

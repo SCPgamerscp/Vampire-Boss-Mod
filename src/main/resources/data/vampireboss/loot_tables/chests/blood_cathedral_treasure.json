@@ -104,6 +104,42 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vampireboss:withered_blood_rose",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "vampireboss:anti_heal_blessing"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "vampireboss:strong_anti_heal_blessing"
+            }
+          ]
         }
       ]
     }
