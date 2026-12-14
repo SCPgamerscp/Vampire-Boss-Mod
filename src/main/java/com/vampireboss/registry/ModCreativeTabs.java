@@ -31,6 +31,12 @@ public class ModCreativeTabs {
                         output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_STRONG_ANTI_HEAL_BLESSING.get()));
                         output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.ULTIMATE_ANTI_HEAL_BLESSING.get()));
                         output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_ULTIMATE_ANTI_HEAL_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.HOLY_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_HOLY_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.STRONG_HOLY_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_STRONG_HOLY_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.ULTIMATE_HOLY_BLESSING.get()));
+                        output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), ModPotions.LONG_ULTIMATE_HOLY_BLESSING.get()));
                     })
                     .build());
 }

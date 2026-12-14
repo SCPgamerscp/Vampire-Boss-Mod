@@ -44,5 +44,12 @@
   "tooltip.vampireboss.withered_blood_rose.1": "§5醸造素材: 奇妙なポーションから「回復阻害の加護 Lv.1」を作成",
   "tooltip.vampireboss.withered_blood_rose.2": "§7Lv.2のポーションに使うとLv.3（95%阻害）へ強化できる",
   "tooltip.vampireboss.anti_heal_blessing.1": "§5攻撃した相手の回復を %s%% 阻害する（%s秒間）",
-  "tooltip.vampireboss.anti_heal_blessing.2": "§7直接・遠距離・スキル・出血など自分が攻撃元のダメージ全般で発動"
+  "tooltip.vampireboss.anti_heal_blessing.2": "§7直接・遠距離・スキル・出血など自分が攻撃元のダメージ全般で発動",
+  "effect.vampireboss.holy_blessing": "聖なる加護",
+  "item.minecraft.potion.effect.holy_blessing": "聖なる加護のポーション",
+  "item.minecraft.splash_potion.effect.holy_blessing": "聖なる加護のスプラッシュポーション",
+  "item.minecraft.lingering_potion.effect.holy_blessing": "聖なる加護の残留ポーション",
+  "item.minecraft.tipped_arrow.effect.holy_blessing": "聖なる加護の矢",
+  "tooltip.vampireboss.holy_blessing.1": "§e受ける全てのダメージを %s%% 軽減する",
+  "tooltip.vampireboss.holy_blessing.2": "§7レベルが1上がるごとに残りダメージをさらに75%軽減"
 }

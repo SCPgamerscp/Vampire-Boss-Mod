@@ -21,6 +21,7 @@ public class ModPotions {
             DeferredRegister.create(ForgeRegistries.POTIONS, VampireBossMod.MOD_ID);
 
     private static final String BASE_NAME = "anti_heal_blessing";
+    private static final String HOLY_BASE_NAME = "holy_blessing";
 
     // Level 1: 80% healing inhibition (3:00 / extended 8:00)
     public static final RegistryObject<Potion> ANTI_HEAL_BLESSING =
@@ -49,7 +50,35 @@ public class ModPotions {
             POTIONS.register("long_ultimate_anti_heal_blessing",
                     () -> new Potion(BASE_NAME, new MobEffectInstance(ModEffects.ANTI_HEAL_BLESSING.get(), 4800, 2)));
 
+    // Holy Blessing Level 1: 75% damage reduction (3:00 / extended 8:00)
+    public static final RegistryObject<Potion> HOLY_BLESSING =
+            POTIONS.register("holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 3600, 0)));
+
+    public static final RegistryObject<Potion> LONG_HOLY_BLESSING =
+            POTIONS.register("long_holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 9600, 0)));
+
+    // Holy Blessing Level 2: 93.75% damage reduction (2:00 / extended 5:00)
+    public static final RegistryObject<Potion> STRONG_HOLY_BLESSING =
+            POTIONS.register("strong_holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 2400, 1)));
+
+    public static final RegistryObject<Potion> LONG_STRONG_HOLY_BLESSING =
+            POTIONS.register("long_strong_holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 6000, 1)));
+
+    // Holy Blessing Level 3: 98.44% damage reduction (1:30 / extended 4:00)
+    public static final RegistryObject<Potion> ULTIMATE_HOLY_BLESSING =
+            POTIONS.register("ultimate_holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 1800, 2)));
+
+    public static final RegistryObject<Potion> LONG_ULTIMATE_HOLY_BLESSING =
+            POTIONS.register("long_ultimate_holy_blessing",
+                    () -> new Potion(HOLY_BASE_NAME, new MobEffectInstance(ModEffects.HOLY_BLESSING.get(), 4800, 2)));
+
     public static void registerBrewingRecipes() {
+        // --- Anti-Heal Blessing ---
         // Awkward + Withered Blood Rose -> Lv.1 (3:00)
         addMix(() -> Potions.AWKWARD, ModItems.WITHERED_BLOOD_ROSE, ANTI_HEAL_BLESSING);
 
@@ -69,6 +98,27 @@ public class ModPotions {
 
         // Lv.3 + Redstone -> Lv.3 Extended (4:00)
         addMix(ULTIMATE_ANTI_HEAL_BLESSING, () -> Items.REDSTONE, LONG_ULTIMATE_ANTI_HEAL_BLESSING);
+
+        // --- Holy Blessing ---
+        // Awkward + Golden Apple -> Lv.1 (3:00)
+        addMix(() -> Potions.AWKWARD, () -> Items.GOLDEN_APPLE, HOLY_BLESSING);
+
+        // Lv.1 + Redstone -> Lv.1 Extended (8:00)
+        addMix(HOLY_BLESSING, () -> Items.REDSTONE, LONG_HOLY_BLESSING);
+
+        // Lv.1 (normal or extended) + Glowstone Dust -> Lv.2 (2:00)
+        addMix(HOLY_BLESSING, () -> Items.GLOWSTONE_DUST, STRONG_HOLY_BLESSING);
+        addMix(LONG_HOLY_BLESSING, () -> Items.GLOWSTONE_DUST, STRONG_HOLY_BLESSING);
+
+        // Lv.2 + Redstone -> Lv.2 Extended (5:00)
+        addMix(STRONG_HOLY_BLESSING, () -> Items.REDSTONE, LONG_STRONG_HOLY_BLESSING);
+
+        // Lv.2 (normal or extended) + Golden Apple -> Lv.3 (1:30)
+        addMix(STRONG_HOLY_BLESSING, () -> Items.GOLDEN_APPLE, ULTIMATE_HOLY_BLESSING);
+        addMix(LONG_STRONG_HOLY_BLESSING, () -> Items.GOLDEN_APPLE, ULTIMATE_HOLY_BLESSING);
+
+        // Lv.3 + Redstone -> Lv.3 Extended (4:00)
+        addMix(ULTIMATE_HOLY_BLESSING, () -> Items.REDSTONE, LONG_ULTIMATE_HOLY_BLESSING);
     }
 
     private static void addMix(Supplier<Potion> inputPotion, Supplier<Item> ingredient, Supplier<Potion> outputPotion) {

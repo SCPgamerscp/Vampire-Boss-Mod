@@ -3,6 +3,7 @@ package com.vampireboss.event;
 import com.vampireboss.VampireBossMod;
 import com.vampireboss.effect.AntiHealBlessingEffect;
 import com.vampireboss.effect.AntiHealEffect;
+import com.vampireboss.effect.HolyBlessingEffect;
 import com.vampireboss.item.BloodRoseBroochItem;
 import com.vampireboss.item.NightPrincessWingsItem;
 import com.vampireboss.registry.ModEffects;
@@ -40,6 +41,7 @@ public class VampirePlayerEvents {
     private static final Map<UUID, Long> WING_COOLDOWNS = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> PENDING_GLIDE_TICKS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> ANTI_HEAL_FX_COOLDOWNS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> HOLY_BLESSING_FX_COOLDOWNS = new ConcurrentHashMap<>();
 
     public static void triggerWingFlap(ServerPlayer player) {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
@@ -165,9 +167,41 @@ public class VampirePlayerEvents {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onLivingDamageHolyBlessing(LivingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide() || event.getAmount() <= 0.0F) {
+            return;
+        }
+        MobEffectInstance holy = target.getEffect(ModEffects.HOLY_BLESSING.get());
+        if (holy == null) {
+            return;
+        }
+        double mult = HolyBlessingEffect.getDamageMultiplier(holy.getAmplifier());
+        event.setAmount((float) (event.getAmount() * mult));
+
+        if (target.level() instanceof ServerLevel sl) {
+            long now = sl.getGameTime();
+            UUID id = target.getUUID();
+            long nextAllowed = HOLY_BLESSING_FX_COOLDOWNS.getOrDefault(id, 0L);
+            if (now >= nextAllowed) {
+                if (HOLY_BLESSING_FX_COOLDOWNS.size() > 512) {
+                    HOLY_BLESSING_FX_COOLDOWNS.clear();
+                }
+                HOLY_BLESSING_FX_COOLDOWNS.put(id, now + 10L);
+                double y = target.getY() + target.getBbHeight() * 0.55D;
+                double spread = Math.max(0.4D, target.getBbWidth() * 0.5D);
+                sl.sendParticles(ParticleTypes.END_ROD, target.getX(), y, target.getZ(), 4, spread, 0.35D, spread, 0.03D);
+                sl.sendParticles(ParticleTypes.WAX_ON, target.getX(), y, target.getZ(), 5, spread, 0.35D, spread, 0.04D);
+            }
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDeath(LivingDeathEvent event) {
-        ANTI_HEAL_FX_COOLDOWNS.remove(event.getEntity().getUUID());
+        UUID entityId = event.getEntity().getUUID();
+        ANTI_HEAL_FX_COOLDOWNS.remove(entityId);
+        HOLY_BLESSING_FX_COOLDOWNS.remove(entityId);
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) {
             return;
         }

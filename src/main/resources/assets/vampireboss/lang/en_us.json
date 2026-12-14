@@ -44,5 +44,12 @@
   "tooltip.vampireboss.withered_blood_rose.1": "§5Brewing Ingredient: Brew with Awkward Potion for Anti-Heal Blessing I",
   "tooltip.vampireboss.withered_blood_rose.2": "§7Upgrades Anti-Heal Blessing II to Level III (95% reduction)",
   "tooltip.vampireboss.anti_heal_blessing.1": "§5Reduces attacked enemies' healing by %s%% for %ss",
-  "tooltip.vampireboss.anti_heal_blessing.2": "§7Triggers on any damage you deal (melee, ranged, skills, bleeding)"
+  "tooltip.vampireboss.anti_heal_blessing.2": "§7Triggers on any damage you deal (melee, ranged, skills, bleeding)",
+  "effect.vampireboss.holy_blessing": "Holy Blessing",
+  "item.minecraft.potion.effect.holy_blessing": "Potion of Holy Blessing",
+  "item.minecraft.splash_potion.effect.holy_blessing": "Splash Potion of Holy Blessing",
+  "item.minecraft.lingering_potion.effect.holy_blessing": "Lingering Potion of Holy Blessing",
+  "item.minecraft.tipped_arrow.effect.holy_blessing": "Arrow of Holy Blessing",
+  "tooltip.vampireboss.holy_blessing.1": "§eReduces all incoming damage by %s%%",
+  "tooltip.vampireboss.holy_blessing.2": "§7Each additional level reduces remaining damage by another 75%"
 }

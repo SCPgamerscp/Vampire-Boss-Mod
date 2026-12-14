@@ -49,7 +49,7 @@ Features a fully animated GeckoLib 4 boss (**Rosetta**), a dedicated Gothic cath
 
 - Generates naturally in the Overworld across the following biomes:
   - Dark Forest, Taiga, Old Growth Pine Taiga, Old Growth Spruce Taiga, Plains, Forest, Birch Forest, and Swamp
-- Features a central altar chest guaranteed to contain the **Crimson Rose Chalice** to summon Rosetta, alongside two treasure chests.
+- Features a central altar chest guaranteed to contain the **Crimson Rose Chalice** to summon Rosetta, alongside two treasure chests (which can also contain **Withered Blood Roses**, **Potions of Anti-Heal Blessing Lv.1–2**, and **Potions of Holy Blessing Lv.1–2**).
 
 ### 4. Items & Equipment
 
@@ -59,7 +59,37 @@ Features a fully animated GeckoLib 4 boss (**Rosetta**), a dedicated Gothic cath
 | **Crimson Rose Rapier** | `vampireboss:crimson_rose_rapier` | Rosetta's signature rapier dropped upon defeat |
 | **Night Princess's Bat Wings** | `vampireboss:night_princess_wings` | GeckoLib 3D animated chestplate-slot wings (Defense 20, Elytra glide, fall damage immunity, Night Vision/Speed/glide boost in darkness or at night). Empty-hand right-click while worn triggers wing-flap launch & mid-air glide boost |
 | **Blood Rose Brooch** | `vampireboss:blood_rose_brooch` | Max durability `10000`. Prevents lethal damage with zero cooldown (costs 1 durability). Passive in inventory: Bleeding immunity, Strength, and 15% Lifesteal. Right-click casts **Blood Rose Ward** (8m AoE 10 magic damage + Bleeding II & self-heal, 10s cooldown) |
+| **Withered Blood Rose** | `vampireboss:withered_blood_rose` | Brewing ingredient for **Potions of Anti-Heal Blessing**. Shapeless craft (1 Poppy, 1 Fermented Spider Eye, 1 Coal or Charcoal) or found in Blood Moon Cathedral treasure chests |
 | **Rosetta Spawn Egg** | `vampireboss:vampire_boss_spawn_egg` | Creative/testing spawn egg for Rosetta |
+
+### 5. Potions & Status Effects
+
+#### Anti-Heal Blessing (`vampireboss:anti_heal_blessing`)
+- While active, any damage you deal (melee, ranged, weapon skills, and bleeding DoT) inflicts **Anti-Heal** (`vampireboss:anti_heal`) on the target for **30 seconds** (lower-level hits will not overwrite an active higher-level debuff).
+- Registered as a standard vanilla `Potion`, automatically supporting drinkable potions, Splash Potions, Lingering Potions, and Tipped Arrows.
+- Emits dark crimson/arcane particles whenever a target's healing is suppressed—ideal for countering Rosetta's constant regeneration and lifesteal.
+
+| Potion ID | Level (Heal Reduction) | Duration | Brewing Recipe |
+|---|---|---|---|
+| `vampireboss:anti_heal_blessing` | Lv.1 (**80%** reduction) | 3:00 | Awkward Potion + Withered Blood Rose |
+| `vampireboss:long_anti_heal_blessing` | Lv.1 (**80%** reduction) | 8:00 | Lv.1 + Redstone |
+| `vampireboss:strong_anti_heal_blessing` | Lv.2 (**90%** reduction) | 2:00 | Lv.1 (or Extended) + Glowstone Dust |
+| `vampireboss:long_strong_anti_heal_blessing` | Lv.2 (**90%** reduction) | 5:00 | Lv.2 + Redstone |
+| `vampireboss:ultimate_anti_heal_blessing` | Lv.3 (**95%** reduction) | 1:30 | Lv.2 (or Extended) + Withered Blood Rose |
+| `vampireboss:long_ultimate_anti_heal_blessing` | Lv.3 (**95%** reduction) | 4:00 | Lv.3 + Redstone |
+
+#### Holy Blessing (`vampireboss:holy_blessing`)
+- Reduces **all incoming damage** by 75% at Level 1, and each additional level reduces remaining damage by a further 75% (`0.25^level`).
+- Registered as a standard vanilla `Potion`, supporting drinkable potions, Splash Potions, Lingering Potions, and Tipped Arrows, with radiant holy light particles when mitigating damage.
+
+| Potion ID | Level (Damage Reduction) | Duration | Brewing Recipe |
+|---|---|---|---|
+| `vampireboss:holy_blessing` | Lv.1 (**75%** reduction) | 3:00 | Awkward Potion + Golden Apple |
+| `vampireboss:long_holy_blessing` | Lv.1 (**75%** reduction) | 8:00 | Lv.1 + Redstone |
+| `vampireboss:strong_holy_blessing` | Lv.2 (**93.75%** reduction) | 2:00 | Lv.1 (or Extended) + Glowstone Dust |
+| `vampireboss:long_strong_holy_blessing` | Lv.2 (**93.75%** reduction) | 5:00 | Lv.2 + Redstone |
+| `vampireboss:ultimate_holy_blessing` | Lv.3 (**98.44%** reduction) | 1:30 | Lv.2 (or Extended) + Golden Apple |
+| `vampireboss:long_ultimate_holy_blessing` | Lv.3 (**98.44%** reduction) | 4:00 | Lv.3 + Redstone |
 
 ---
 
@@ -94,6 +124,19 @@ The compiled JAR will be output to `build/libs/vampireboss-1.0.0.jar`.
 
 # Give yourself the Crimson Rose Chalice
 /give @s vampireboss:crimson_chalice
+
+# Give yourself Withered Blood Roses
+/give @s vampireboss:withered_blood_rose 16
+
+# Give yourself Potions of Anti-Heal Blessing (Lv.1 / Lv.2 / Lv.3)
+/give @s minecraft:potion{Potion:"vampireboss:anti_heal_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:strong_anti_heal_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:ultimate_anti_heal_blessing"}
+
+# Give yourself Potions of Holy Blessing (Lv.1 / Lv.2 / Lv.3)
+/give @s minecraft:potion{Potion:"vampireboss:holy_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:strong_holy_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:ultimate_holy_blessing"}
 ```
 
 ---

@@ -140,6 +140,28 @@
               "id": "vampireboss:strong_anti_heal_blessing"
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "vampireboss:holy_blessing"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:potion",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "vampireboss:strong_holy_blessing"
+            }
+          ]
         }
       ]
     }

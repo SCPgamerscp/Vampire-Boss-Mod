@@ -49,7 +49,7 @@ GeckoLib 4 による3Dモデル・アニメーション、専用の大型スト�
 
 - オーバーワールドの以下のバイオームに自然生成されます:
   - ダークフォレスト / タイガ / 原始の松のタイガ / 原始のトウヒのタイガ / 平原 / 森林 / シラカバの森 / 沼地
-- 祭壇のチェストにはロゼッタを召喚するための **紅薔薇の聖杯** が確定で入っており、左右には宝物チェストが配置されています。
+- 祭壇のチェストにはロゼッタを召喚するための **紅薔薇の聖杯** が確定で入っており、左右には宝物チェスト（**枯血の薔薇** や **回復阻害の加護のポーション / 聖なる加護のポーション Lv.1〜2** なども出現）が配置されています。
 
 ### 4. アイテム・装備
 
@@ -59,7 +59,37 @@ GeckoLib 4 による3Dモデル・アニメーション、専用の大型スト�
 | **紅薔薇の細剣** | `vampireboss:crimson_rose_rapier` | ロゼッタの討伐報酬として手に入る専用の細剣 |
 | **夜姫のコウモリ翼** | `vampireboss:night_princess_wings` | チェストプレート枠に装備できる GeckoLib 3D翼防具（防御力20・エリトラ滑空・落下ダメージ無効・夜間/暗所で暗視＆速度上昇＆滑空加速）。装備中に素手で右クリックすると地上からの跳躍離陸や空中での羽ばたき加速が可能 |
 | **血薔薇のブローチ** | `vampireboss:blood_rose_brooch` | 最大耐久値 `10000`。所持中に致死ダメージを受けると耐久値1消費でクールダウンなし蘇生。常時パッシブ（出血無効・攻撃力上昇・吸血15%）＋右クリックで周囲8mに魔法ダメージ＆出血II＋自己回復の「血薔薇の護陣」（クールダウン10秒） |
+| **枯血の薔薇** | `vampireboss:withered_blood_rose` | **回復阻害の加護のポーション** の醸造素材。不定形クラフト可能（ポピー×1・発酵したクモの目×1・石炭または木炭×1）。紅月大聖堂の宝物チェストからも入手可能 |
 | **ロゼッタのスポーンエッグ** | `vampireboss:vampire_boss_spawn_egg` | クリエイティブ・検証用の召喚エッグ |
+
+### 5. ポーション・ステータス効果
+
+#### 回復阻害の加護 (`vampireboss:anti_heal_blessing`)
+- 効果中に自分が攻撃元となるダメージ（近接・遠距離・武器スキル・出血の継続ダメージを含む全般）を与えると、対象に **30秒間** の **回復阻害** (`vampireboss:anti_heal`) デバフを付与します（高レベル効果は低レベルで上書きされません）。
+- バニラ標準ポーションとして登録されているため、通常ポーション・スプラッシュポーション・残留ポーション・効果付きの矢に対応しています。
+- 回復が阻害された対象にはパーティクル演出が発生し、ロゼッタの常時自動回復や吸血対策として有効です。
+
+| ポーションID | レベル（回復阻害率） | 効果時間 | 醸造レシピ |
+|---|---|---|---|
+| `vampireboss:anti_heal_blessing` | Lv.1（**80%** 阻害） | 3:00 | 奇妙なポーション ＋ 枯血の薔薇 |
+| `vampireboss:long_anti_heal_blessing` | Lv.1（**80%** 阻害） | 8:00 | Lv.1 ＋ レッドストーン |
+| `vampireboss:strong_anti_heal_blessing` | Lv.2（**90%** 阻害） | 2:00 | Lv.1（延長含む） ＋ グロウストーンダスト |
+| `vampireboss:long_strong_anti_heal_blessing` | Lv.2（**90%** 阻害） | 5:00 | Lv.2 ＋ レッドストーン |
+| `vampireboss:ultimate_anti_heal_blessing` | Lv.3（**95%** 阻害） | 1:30 | Lv.2（延長含む） ＋ 枯血の薔薇 |
+| `vampireboss:long_ultimate_anti_heal_blessing` | Lv.3（**95%** 阻害） | 4:00 | Lv.3 ＋ レッドストーン |
+
+#### 聖なる加護 (`vampireboss:holy_blessing`)
+- 効果中は受ける **全てのダメージ** を 75% 軽減し、レベルが 1 上がるごとに残りダメージをさらに 75% 軽減します（`0.25^レベル`）。
+- バニラ標準ポーションとして登録されており、通常・スプラッシュ・残留・効果付きの矢に対応。ダメージ軽減時には聖光のパーティクル演出が発生します。
+
+| ポーションID | レベル（ダメージ軽減率） | 効果時間 | 醸造レシピ |
+|---|---|---|---|
+| `vampireboss:holy_blessing` | Lv.1（**75%** 軽減） | 3:00 | 奇妙なポーション ＋ 金のリンゴ |
+| `vampireboss:long_holy_blessing` | Lv.1（**75%** 軽減） | 8:00 | Lv.1 ＋ レッドストーン |
+| `vampireboss:strong_holy_blessing` | Lv.2（**93.75%** 軽減） | 2:00 | Lv.1（延長含む） ＋ グロウストーンダスト |
+| `vampireboss:long_strong_holy_blessing` | Lv.2（**93.75%** 軽減） | 5:00 | Lv.2 ＋ レッドストーン |
+| `vampireboss:ultimate_holy_blessing` | Lv.3（**98.44%** 軽減） | 1:30 | Lv.2（延長含む） ＋ 金のリンゴ |
+| `vampireboss:long_ultimate_holy_blessing` | Lv.3（**98.44%** 軽減） | 4:00 | Lv.3 ＋ レッドストーン |
 
 ---
 
@@ -94,6 +124,19 @@ JDK 17 がインストールされた環境で、プロジェクトルートに�
 
 # 紅薔薇の聖杯を入手する
 /give @s vampireboss:crimson_chalice
+
+# 枯血の薔薇を入手する
+/give @s vampireboss:withered_blood_rose 16
+
+# 回復阻害の加護のポーション（Lv.1 / Lv.2 / Lv.3）を入手する
+/give @s minecraft:potion{Potion:"vampireboss:anti_heal_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:strong_anti_heal_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:ultimate_anti_heal_blessing"}
+
+# 聖なる加護のポーション（Lv.1 / Lv.2 / Lv.3）を入手する
+/give @s minecraft:potion{Potion:"vampireboss:holy_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:strong_holy_blessing"}
+/give @s minecraft:potion{Potion:"vampireboss:ultimate_holy_blessing"}
 ```
 
 ---
