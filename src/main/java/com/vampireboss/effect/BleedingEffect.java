@@ -11,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import java.util.List;
 
 public class BleedingEffect extends MobEffect {
-    public static final int MAX_AMPLIFIER = 4; // Lv.5
     public static final int DEFAULT_DURATION = 160; // 8 seconds
 
     public BleedingEffect() {
@@ -21,7 +20,7 @@ public class BleedingEffect extends MobEffect {
     @Override
     public void applyEffectTick(LivingEntity target, int amplifier) {
         if (!target.level().isClientSide()) {
-            float damage = 2.0F * (amplifier + 1);
+            float damage = 2.0F * (amplifier + 1.0F);
             LivingEntity attacker = target.getKillCredit();
             if (attacker == null) {
                 attacker = target.getLastHurtByMob();
@@ -45,15 +44,19 @@ public class BleedingEffect extends MobEffect {
         return duration > 0 && duration % 20 == 0;
     }
 
+    static int nextStackedAmplifier(int currentAmplifier, int addLevels) {
+        // -1 represents no current bleeding. Stay within the 1.20.1 save format for new stacks.
+        long next = (long) Math.max(-1, currentAmplifier) + Math.max(1, addLevels);
+        return (int) Math.max(currentAmplifier, Math.min(Byte.MAX_VALUE, next));
+    }
+
     public static void applyStack(LivingEntity target, int addLevels) {
         if (target == null || target.level().isClientSide()) {
             return;
         }
         MobEffect effect = ModEffects.BLEEDING.get();
         MobEffectInstance current = target.getEffect(effect);
-        int nextAmp = current == null
-                ? Math.min(Math.max(addLevels - 1, 0), MAX_AMPLIFIER)
-                : Math.min(current.getAmplifier() + addLevels, MAX_AMPLIFIER);
+        int nextAmp = nextStackedAmplifier(current == null ? -1 : current.getAmplifier(), addLevels);
         target.addEffect(new MobEffectInstance(effect, DEFAULT_DURATION, nextAmp));
     }
 }
