@@ -29,7 +29,7 @@ public class AntiHealTooltipHandler {
         boolean addedHoly = false;
         for (MobEffectInstance effect : PotionUtils.getMobEffects(stack)) {
             if (!addedAntiHeal && effect.getEffect() == ModEffects.ANTI_HEAL_BLESSING.get()) {
-                int percent = AntiHealBlessingEffect.getInhibitionPercent(effect.getAmplifier());
+                String percent = AntiHealBlessingEffect.formatInhibitionPercent(effect.getAmplifier());
                 int debuffSeconds = AntiHealBlessingEffect.DEBUFF_DURATION_TICKS / 20;
                 event.getToolTip().add(Component.translatable(
                         "tooltip.vampireboss.anti_heal_blessing.1", percent, debuffSeconds));
